@@ -1,4 +1,4 @@
-export const origin = 'https://mensroin.com'
+export const origin = 'https://mengsroin.com'
 export const name = 'Mengsroin Heng'
 export const github = 'https://github.com/hengmengsroin'
 export const linkedin = 'https://www.linkedin.com/in/hengmengsroin'
@@ -87,14 +87,35 @@ export const projects = [
     answer: 'KhmerBench is a research project to build a curated set of Khmer text examples and use it to compare word segmentation and tokenization methods. The goal is to make it easier to spot where tools break Khmer text into unhelpful pieces.',
     sections: [
       { title: 'Why does Khmer need its own benchmark?', text: 'Khmer writing often does not put spaces between individual words. A system that relies on spaces alone can miss meaningful word boundaries. A curated test set makes it possible to compare those errors across tools.' },
-      { title: 'Are benchmark results available?', text: 'The project is in development. This page does not report scores or announce a released dataset.' },
+      { title: 'What does the KhmerBench Curator do?', text: 'The Curator is a companion tool for extracting and verifying Khmer sentences for the benchmark. The benchmark itself is still in development.' },
     ],
+    href: 'https://khmer-bench-curator.ms0.workers.dev/', link: 'Open the Curator',
   },
 ] satisfies Array<{
   id: string; title: string; group: 'products' | 'lab'; category: string; description: string; subtitle: string; answer: string
   sections: Array<{ title: string; text: string; read?: { href: string; label: string } }>
   href?: string; link?: string; secondary?: { href: string; label: string }
 }>
+
+
+export const professionalWork = [
+  {
+    name: 'Polyview', organization: 'Polygram', role: 'System design & backend',
+    description: 'Designed the end-to-end system, built backend services, and helped the team integrate its separate components.',
+  },
+  {
+    name: 'Bontub', organization: 'Polygram', role: 'System design & backend',
+    description: 'Designed the system and developed backend services, then worked with the team to connect them to the rest of the product.',
+  },
+  {
+    name: 'FaS eKYC', organization: 'FaS eKYC', role: 'Co-founder & technical lead',
+    description: 'Led the team building a web portal for financial institutions, developed the backend API and database, and helped build a mobile SDK customers could integrate into their apps.',
+  },
+  {
+    name: 'Travona', organization: 'Travona', role: 'Backend engineering',
+    description: 'Designed the database and built and deployed APIs for a ticketing platform used by travelers and attraction merchants.',
+  },
+] as const
 
 export const person = {
   '@type': 'Person', '@id': origin + '/#mengsroin-heng',

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { bio, email, github, linkedin, name, origin, person, projects, seo } from '../portfolio'
+import { bio, email, github, linkedin, name, origin, person, professionalWork, projects, seo } from '../portfolio'
 
 export const Route = createFileRoute('/')({
   head: () => seo(name + ' | Software Engineer & Founder in Cambodia', bio, '/', {
@@ -49,7 +49,7 @@ function Portfolio() {
     <a href="#main" className="skip">Skip to content</a>
     <header className="header container">
       <a className="wordmark" href="/" aria-label="Mengsroin Heng home"><span aria-hidden="true">mh<span>.</span></span></a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <Arrow diagonal /></a></nav>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#career">Career</a><a href="#about">About</a><a href="#contact">Contact <Arrow diagonal /></a></nav>
     </header>
     <main id="main" tabIndex={-1}>
       <section className="hero container" aria-labelledby="hero-title">
@@ -88,15 +88,29 @@ function Portfolio() {
           </section>
         ))}
       </section>
+      <section className="section container" id="career" aria-labelledby="career-title">
+        <div className="section-index label"><span>02 / CAREER</span><span aria-hidden="true"></span></div>
+        <h2 id="career-title">Professional work.</h2>
+        <p className="career-intro">Selected projects I worked on with company teams, from system design and backend engineering to helping teams ship together.</p>
+        <div className="career-grid">
+          {professionalWork.map((project) => (
+            <article className="career-entry" key={project.name}>
+              <div><p className="label category">{project.organization}</p><h3>{project.name}</h3></div>
+              <div><p className="career-role">{project.role}</p><p>{project.description}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="section about container" id="about" aria-labelledby="about-title">
-        <div className="section-index label"><span>02 / ABOUT</span><span aria-hidden="true"></span></div>
+        <div className="section-index label"><span>03 / ABOUT</span><span aria-hidden="true"></span></div>
         <div className="about-grid"><h2 id="about-title">About Mengsroin Heng.</h2><div>
           <p>I’m Mengsroin Heng, a software engineer, tech lead, and founder based in Phnom Penh, Cambodia. I work across backend systems, web apps, and mobile products. I like getting close enough to the day-to-day work to see what a team actually needs.</p>
+          <p>I studied Information Technology Engineering at the Royal University of Phnom Penh.</p>
           <p>At Thnam, that means making pharmacy operations easier. At KhmerLab, it means understanding where everyday software falls short for Khmer speakers and building tools that help.</p>
         </div></div>
       </section>
       <section className="section container" id="vision-mission" aria-labelledby="vision-title">
-        <div className="section-index label"><span>03 / DIRECTION</span><span aria-hidden="true"></span></div>
+        <div className="section-index label"><span>04 / DIRECTION</span><span aria-hidden="true"></span></div>
         <h2 id="vision-title">Vision &amp; mission.</h2>
         <div className="direction-grid">
           <div><h3 className="label category">Vision</h3><p>I want Khmer speakers and Cambodian businesses to have software that fits the way they work, without having to adapt to tools built for a different market.</p></div>
@@ -105,7 +119,7 @@ function Portfolio() {
       </section>
       <section className="contact" id="contact" aria-labelledby="contact-title">
         <div className="container contact-grid">
-          <div><p className="label">04 / CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>I’d love to hear what you’re building, especially if it involves Khmer-language software or better tools for Cambodian businesses.</p></div>
+          <div><p className="label">05 / CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>I’d love to hear what you’re building, especially if it involves Khmer-language software or better tools for Cambodian businesses.</p></div>
           <div className="contact-actions"><a className="button primary" href={email}>Email me <Arrow diagonal /></a><a className="button contact-secondary" href={linkedin}>LinkedIn <Arrow diagonal /></a></div>
         </div>
       </section>

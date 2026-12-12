@@ -4,4 +4,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://mensroin.com/sitemap.xml
+Sitemap: https://mengsroin.com/sitemap.xml

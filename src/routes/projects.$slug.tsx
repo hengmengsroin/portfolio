@@ -22,7 +22,7 @@ function ProjectPage() {
     <a href="#main" className="skip">Skip to content</a>
     <header className="header container">
       <Link className="wordmark" to="/" aria-label="Mengsroin Heng home"><span aria-hidden="true">mh<span>.</span></span></Link>
-      <nav aria-label="Main navigation"><Link to="/" hash="work">Work</Link><Link to="/" hash="about">About</Link><Link to="/" hash="contact">Contact</Link></nav>
+      <nav aria-label="Main navigation"><Link to="/" hash="work">Work</Link><Link to="/" hash="career">Career</Link><Link to="/" hash="about">About</Link><Link to="/" hash="contact">Contact</Link></nav>
     </header>
     <main className="container project-detail" id="main" tabIndex={-1}>
       <nav className="label breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/" hash="work">Selected work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav>

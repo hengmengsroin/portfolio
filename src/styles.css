@@ -122,3 +122,12 @@ h2{font-size:clamp(2.55rem,5.3vw,5rem);line-height:1.02;font-weight:700;letter-s
 @media(max-width:1050px){.projects-products{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-products .project,.projects-products .project:nth-child(n+4):nth-last-child(-n+2){grid-column:auto}}
 @media(max-width:620px){.projects-products,.direction-grid{grid-template-columns:1fr}}
 .art-lokdo{background-color:#f1e2ee;color:#785174}
+
+.career-intro{margin-top:13px;max-width:58ch;font-size:1.13rem;color:var(--muted);line-height:1.55}
+.career-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:24px}
+.career-entry{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1.4fr);gap:20px;padding:19px 0;border-top:1px solid var(--line)}
+.career-entry h3{font-size:clamp(1.3rem,2.5vw,1.8rem);letter-spacing:-.05em;line-height:1.08;margin-top:6px}
+.career-entry p:not(.category){color:var(--muted);line-height:1.52}
+.career-entry p.career-role{color:var(--ink);font-weight:700;margin-bottom:3px}
+@media(max-width:900px){.career-entry{grid-template-columns:1fr;gap:10px}}
+@media(max-width:620px){.career-grid{grid-template-columns:1fr}.header nav{gap:clamp(8px,2.6vw,16px)}}

@@ -1,4 +1,4 @@
-# mensroin.com
+# mengsroin.com
 
 Personal portfolio of Mengsroin Heng. Built with TanStack Start, React, and TypeScript, rendered by Cloudflare Workers. The portfolio has no database, analytics scripts, secrets, or signup form.
 
@@ -17,7 +17,7 @@ npm run typecheck
 npx wrangler deploy --dry-run
 ```
 
-Build before running the type check in a fresh checkout so TanStack has generated the route tree. Update page copy and project links in `src/routes/index.tsx`. SEO files in `public/` and the canonical URL in the route assume `https://mensroin.com`.
+Build before running the type check in a fresh checkout so TanStack has generated the route tree. Update page copy and project links in `src/routes/index.tsx`. SEO files in `public/` and the canonical URL in the route assume `https://mengsroin.com`.
 
 ## Deploy with Cloudflare Workers Builds
 
@@ -32,7 +32,7 @@ In Cloudflare, create or connect a Worker to this GitHub repository. Preview the
 | Build environment | `NODE_VERSION=24` |
 | Worker name | `mensroin-portfolio` |
 
-Once the Worker deployment is healthy, attach `mensroin.com` as a **Custom Domain** under Settings → Domains & Routes. Verify that the domain is in the intended Cloudflare zone; do not remove an existing live DNS record until the cutover is ready. If deploying to an existing Worker with a different name, make sure the dashboard and `wrangler.jsonc` agree.
+Once the Worker deployment is healthy, attach `mengsroin.com` as a **Custom Domain** under Settings → Domains & Routes. Verify that the domain is in the intended Cloudflare zone; do not remove an existing live DNS record until the cutover is ready. If deploying to an existing Worker with a different name, make sure the dashboard and `wrangler.jsonc` agree.
 
 See [Cloudflare’s TanStack Start setup guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/). Direct Wrangler deployment is sufficient here; no dependency on Void or additional Cloudflare services is needed.
 
