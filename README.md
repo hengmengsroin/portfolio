@@ -1,42 +1,39 @@
-# Personal Developer Portfolio 🚀
+# mensroin.com
 
-[![Site preview](/public/site-preview.png)](https://developer-portfolio-ibrahim-memons-projects.vercel.app/)
+Personal portfolio of Mengsroin Heng. Built with TanStack Start, React, and TypeScript, rendered by Cloudflare Workers. The portfolio has no database, analytics scripts, secrets, or signup form.
 
-Welcome to my developer portfolio! This project showcases my skills, projects, and experience as a developer. Built with [Next.js](https://nextjs.org/), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com). it not only provides a visually appealing representation of my work but also ensures optimal performance. View the [live site](https://developer-portfolio-jokpvaf4a-ibrahim-memons-projects.vercel.app/).
+## Run locally
 
-# Features 🎉
+Use Node 24 (see `.nvmrc`).
 
-The whole [portfolio](https://developer-portfolio-jokpvaf4a-ibrahim-memons-projects.vercel.app/) is a React-based single page app built with Next.js in Typescript, using only statically generated pages.
-
-# Fonts ✍🏻
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-# Project images 🖼️
-
-All project images live under `public/images` and are automatically attached to each project based on the inclusion of the project's `slug` in their filenames
-
-# ✨ Development
-
-```bash
-git clone git@github.com:ibrahimmemonn/Developer-Portfolio.git
-cd Developer-Portfolio/
-
-# GITHUB_TOKEN is required for some parts
-# See https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
-
-npm i
+```sh
+npm ci
 npm run dev
 ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run build
+npm run typecheck
+npx wrangler deploy --dry-run
+```
 
-# 🚚 Deployment
+Build before running the type check in a fresh checkout so TanStack has generated the route tree. Update page copy and project links in `src/routes/index.tsx`. SEO files in `public/` and the canonical URL in the route assume `https://mensroin.com`.
 
-Every branch or Pull Request is automatically deployed by [Vercel](https://vercel.com/) with their GitHub integration, where the `main` branch is automatically aliased to [ibrahimmemon.com](https://developer-portfolio-jokpvaf4a-ibrahim-memons-projects.vercel.app/). A link to a preview deployment will appear under each Pull Request.
+## Deploy with Cloudflare Workers Builds
 
-# 🏛 Licenses
+In Cloudflare, create or connect a Worker to this GitHub repository. Preview the refresh branch first if the old site is still serving traffic.
 
-© Copyright 2023 Ibrahim Memon
+| Setting | Value |
+| --- | --- |
+| Root directory | Repository root |
+| Production branch | `main` after merging this refresh |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build environment | `NODE_VERSION=24` |
+| Worker name | `mensroin-portfolio` |
 
-Don't care if you fork & play with it, but you're not allowed to publish anything from it as a whole without my written permission. Also please be aware, the combination of typography, colors & layout makes up my brand identity. So please don't just clone everything, but rather do a remix!
+Once the Worker deployment is healthy, attach `mensroin.com` as a **Custom Domain** under Settings → Domains & Routes. Verify that the domain is in the intended Cloudflare zone; do not remove an existing live DNS record until the cutover is ready. If deploying to an existing Worker with a different name, make sure the dashboard and `wrangler.jsonc` agree.
+
+See [Cloudflare’s TanStack Start setup guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/). Direct Wrangler deployment is sufficient here; no dependency on Void or additional Cloudflare services is needed.
+
+The portrait illustration (`public/Me.png`) is retained from the previous portfolio. The new layout and project artwork do not use the previous template.
