@@ -23,6 +23,16 @@ function ProjectArt({ id }: { id: (typeof projects)[number]['id'] }) {
     <div className="ledger-row"><span>03</span><i /><b>IN STOCK</b></div>
   </div></div>
   if (id === 'khmerlab') return <div className="art art-khmerlab" aria-hidden="true"><div className="specimen"><span className="khmer-glyph">ក</span><small>U+1780</small></div></div>
+  if (id === 'pisa') return <div className="art art-pisa" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
+    <rect x="12" y="14" width="36" height="56" rx="4"/><path d="M21 27h18m-18 10h18m-18 10h11m64 11H60m5 0c0-19 9-23 13-23s13 4 13 23m-13-23v-4m-15 33h32"/>
+  </svg></div>
+  if (id === 'bokluybot') return <div className="art art-bokluybot" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
+    <path d="M15 18h68a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5H34l-15 9v-9h-4a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/><path d="M23 31h24m-24 11h39m-39 10h27"/><circle cx="88" cy="56" r="19"/><path d="m81 56 5 5 9-11"/>
+  </svg></div>
+  if (id === 'vattacheck') return <div className="art art-vattacheck" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
+    <rect x="18" y="14" width="79" height="60" rx="5"/><path d="M18 28h79M36 9v12M80 9v12m-39 28 9 9 23-19"/>
+  </svg></div>
+  if (id === 'khmerbench') return <div className="art art-khmerbench" aria-hidden="true"><div className="token-sample"><span lang="km">ភាសា</span><span lang="km">ខ្មែរ</span><small>WORD SEGMENTATION</small></div></div>
   return <div className="art art-khagent" aria-hidden="true"><svg className="workflow" width="230" height="106" viewBox="0 0 230 106" fill="none">
     <path d="M59 53h45m23 0h28q12 0 12-12V27h18m-58 26h28q12 0 12 12v14h18" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4"/>
     <rect x="23" y="35" width="36" height="36" rx="7" stroke="currentColor"/><path d="M33 47h16m-16 6h16m-16 6h10" stroke="currentColor" />
@@ -59,16 +69,21 @@ function Portfolio() {
       <section className="section container" id="work" aria-labelledby="work-title">
         <div className="section-index label"><span>01 / WORK</span><span aria-hidden="true"></span></div>
         <h2 id="work-title">Selected work.</h2>
-        <div className="projects">
-          {projects.map((p) => <article className="project" key={p.id}>
-            <ProjectArt id={p.id} />
-            <div className="project-copy">
-              <p className="label category">{p.category}</p>
-              <h3><Link to="/projects/$slug" params={{ slug: p.id }}>{p.title}</Link></h3><p className="project-description">{p.description}</p>
-              <div className="project-links"><Link to="/projects/$slug" params={{ slug: p.id }}>Project details <Arrow /></Link><a href={p.href}>{p.link} <Arrow diagonal /></a>{p.secondary && <a href={p.secondary.href}>{p.secondary.label} <Arrow diagonal /></a>}</div>
+        {([{ id: 'products', title: 'Products' }, { id: 'lab', title: 'Research & experiments' }] as const).map((group) => (
+          <section key={group.id} className="work-group" aria-labelledby={'work-' + group.id}>
+            <h3 className="label group-title" id={'work-' + group.id}>{group.title}</h3>
+            <div className={'projects projects-' + group.id}>
+              {projects.filter((p) => p.group === group.id).map((p) => <article className="project" key={p.id}>
+                <ProjectArt id={p.id} />
+                <div className="project-copy">
+                  <p className="label category">{p.category}</p>
+                  <h4><Link to="/projects/$slug" params={{ slug: p.id }}>{p.title}</Link></h4><p className="project-description">{p.description}</p>
+                  <div className="project-links"><Link to="/projects/$slug" params={{ slug: p.id }}>Project details <Arrow /></Link>{p.href && <a href={p.href}>{p.link} <Arrow diagonal /></a>}{p.secondary && <a href={p.secondary.href}>{p.secondary.label} <Arrow diagonal /></a>}</div>
+                </div>
+              </article>)}
             </div>
-          </article>)}
-        </div>
+          </section>
+        ))}
       </section>
       <section className="section about container" id="about" aria-labelledby="about-title">
         <div className="section-index label"><span>02 / ABOUT</span><span aria-hidden="true"></span></div>
@@ -77,9 +92,17 @@ function Portfolio() {
           <p>At Thnam, that means making pharmacy operations easier. At KhmerLab, it means understanding where everyday software falls short for Khmer speakers and building tools that help.</p>
         </div></div>
       </section>
+      <section className="section container" id="vision-mission" aria-labelledby="vision-title">
+        <div className="section-index label"><span>03 / DIRECTION</span><span aria-hidden="true"></span></div>
+        <h2 id="vision-title">Vision &amp; mission.</h2>
+        <div className="direction-grid">
+          <div><h3 className="label category">Vision</h3><p>I want Khmer speakers and Cambodian businesses to have software that fits the way they work, without having to adapt to tools built for a different market.</p></div>
+          <div><h3 className="label category">Mission</h3><p>I build practical tools for Cambodian teams, learn from how they use them, and test how well AI handles Khmer before putting it to work.</p></div>
+        </div>
+      </section>
       <section className="contact" id="contact" aria-labelledby="contact-title">
         <div className="container contact-grid">
-          <div><p className="label">03 / CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>I’d love to hear what you’re building, especially if it involves Khmer-language software or better tools for Cambodian businesses.</p></div>
+          <div><p className="label">04 / CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>I’d love to hear what you’re building, especially if it involves Khmer-language software or better tools for Cambodian businesses.</p></div>
           <div className="contact-actions"><a className="button primary" href={email}>Email me <Arrow diagonal /></a><a className="button contact-secondary" href={linkedin}>LinkedIn <Arrow diagonal /></a></div>
         </div>
       </section>

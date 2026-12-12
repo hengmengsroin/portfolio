@@ -38,11 +38,11 @@ function ProjectPage() {
           <p>{section.text}</p>
           {'read' in section && section.read && <p><a href={section.read.href}>{section.read.label} ↗</a></p>}
         </section>)}
-        <div className="actions"><a className="button primary" href={p.href}>{p.link} ↗</a>{'secondary' in p && p.secondary && <a className="button quiet" href={p.secondary.href}>{p.secondary.label} ↗</a>}</div>
+        {p.href && <div className="actions"><a className="button primary" href={p.href}>{p.link} ↗</a>{p.secondary && <a className="button quiet" href={p.secondary.href}>{p.secondary.label} ↗</a>}</div>}
       </article>
       <nav className="related" aria-label="Other projects">
         <p className="label">More selected work</p>
-        {projects.filter((other) => other.id !== p.id).map((other) => <Link key={other.id} to="/projects/$slug" params={{slug: other.id}}>{other.title} →</Link>)}
+        {projects.filter((other) => other.id !== p.id && other.group === p.group).map((other) => <Link key={other.id} to="/projects/$slug" params={{slug: other.id}}>{other.title} →</Link>)}
       </nav>
     </main>
     <footer className="container footer"><Link to="/">© {name}</Link><a href="#main">Back to top ↑</a></footer>

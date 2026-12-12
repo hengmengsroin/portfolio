@@ -7,7 +7,7 @@ export const bio = 'Mengsroin Heng is a software engineer, tech lead, and founde
 
 export const projects = [
   {
-    id: 'thnam', title: 'Thnam', category: 'Pharmacy software',
+    id: 'thnam', title: 'Thnam', group: 'products', category: 'Pharmacy software',
     description: 'Inventory, expiry dates, sales, and day-to-day operations in one place for Cambodian pharmacies.',
     subtitle: 'Pharmacy management software for Cambodia',
     answer: 'Thnam is pharmacy management software for Cambodian pharmacies. It brings checkout, medicine inventory, expiry tracking, and income and expense records together so pharmacy staff can keep them up to date during a normal day.',
@@ -18,7 +18,7 @@ export const projects = [
     href: 'https://thnam.io/en/', link: 'Visit Thnam',
   },
   {
-    id: 'khmerlab', title: 'KhmerLab', category: 'Khmer language research',
+    id: 'khmerlab', title: 'KhmerLab', group: 'lab', category: 'Khmer language research',
     description: 'An independent lab for Khmer-language technology. The workbench starts with tools for inspecting, comparing, and understanding Khmer text.',
     subtitle: 'Khmer-language technology and research',
     answer: 'KhmerLab is an independent lab for Khmer-language technology. KhmerLab.org is the organization and partnership site; KhmerLab.dev is its research and development workbench, with public guides and browser tools.',
@@ -30,7 +30,7 @@ export const projects = [
     secondary: { href: 'https://khmerlab.dev/', label: 'Open the workbench' },
   },
   {
-    id: 'khagent', title: 'KHAgent', category: 'Early prototype',
+    id: 'khagent', title: 'KHAgent', group: 'lab', category: 'Early prototype',
     description: 'An exploration of Khmer-first AI workflows for teams. The demos illustrate the idea; they don’t run live AI.',
     subtitle: 'An early Khmer-first workflow prototype',
     answer: 'KHAgent is an early concept for Khmer-first AI workflows for teams. The public site shows interactive examples to explain how the workflows could feel. It does not run live AI on your input.',
@@ -39,10 +39,50 @@ export const projects = [
     ],
     href: 'https://khagent.dev/', link: 'Explore the prototype',
   },
+  {
+    id: 'pisa', title: 'Pisa', group: 'products', category: 'Restaurant operations · In development',
+    description: 'A restaurant management system that connects reservations, orders, kitchen preparation, and billing.',
+    subtitle: 'Restaurant management software in development',
+    answer: 'Pisa is a restaurant management system I’m building to connect front-of-house, kitchen, and checkout workflows. The goal is to let staff follow an order from the table to the kitchen to the bill without entering it again at each step.',
+    sections: [
+      { title: 'What is Pisa designed to handle?', text: 'The work covers reservations and tables, menu and order management, kitchen fulfillment, billing, payments, and basic reporting.' },
+      { title: 'Can restaurants sign up now?', text: 'Pisa is in development. This page describes the project, not a public signup or launch announcement.' },
+    ],
+  },
+  {
+    id: 'bokluybot', title: 'BokLuyBot', group: 'products', category: 'Payment tracking · Telegram',
+    description: 'A Telegram bot that helps Cambodian businesses organize bank payment notifications, including KHQR.',
+    subtitle: 'Cambodian bank payment tracking in Telegram',
+    answer: 'BokLuyBot helps Cambodian businesses track incoming payments by reading notifications from supported official bank bots in Telegram groups. It organizes those notifications so staff can review payments, including KHQR transfers, in one place.',
+    sections: [
+      { title: 'Does BokLuyBot move money?', text: 'Its role is tracking and reporting on bank notifications. The payment itself is made through the bank or payment provider.' },
+    ],
+    href: 'https://bokluy.app/', link: 'Visit BokLuyBot',
+  },
+  {
+    id: 'vattacheck', title: 'VattaCheck', group: 'products', category: 'Staff attendance · Telegram',
+    description: 'Employee attendance software with Telegram check-in and check-out and a web dashboard for managers.',
+    subtitle: 'Telegram attendance for Cambodian teams',
+    answer: 'VattaCheck helps teams record and review employee attendance. Staff can check in and out through Telegram, and managers can review attendance records in a web dashboard.',
+    sections: [
+      { title: 'Why use Telegram for attendance?', text: 'Staff can use an app they already have instead of installing a dedicated attendance app. Managers still have a separate place to review records.' },
+    ],
+    href: 'https://vattacheck.com/', link: 'Visit VattaCheck',
+  },
+  {
+    id: 'khmerbench', title: 'KhmerBench', group: 'lab', category: 'Khmer NLP · Research in progress',
+    description: 'A research project to compare how tokenizers and segmentation tools handle Khmer text.',
+    subtitle: 'Evaluating Khmer tokenization and word segmentation',
+    answer: 'KhmerBench is a research project to build a curated set of Khmer text examples and use it to compare word segmentation and tokenization methods. The goal is to make it easier to spot where tools break Khmer text into unhelpful pieces.',
+    sections: [
+      { title: 'Why does Khmer need its own benchmark?', text: 'Khmer writing often does not put spaces between individual words. A system that relies on spaces alone can miss meaningful word boundaries. A curated test set makes it possible to compare those errors across tools.' },
+      { title: 'Are benchmark results available?', text: 'The project is in development. This page does not report scores or announce a released dataset.' },
+    ],
+  },
 ] satisfies Array<{
-  id: string; title: string; category: string; description: string; subtitle: string; answer: string
+  id: string; title: string; group: 'products' | 'lab'; category: string; description: string; subtitle: string; answer: string
   sections: Array<{ title: string; text: string; read?: { href: string; label: string } }>
-  href: string; link: string; secondary?: { href: string; label: string }
+  href?: string; link?: string; secondary?: { href: string; label: string }
 }>
 
 export const person = {
