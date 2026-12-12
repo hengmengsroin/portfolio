@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { bio, email, github, linkedin, name, origin, person, professionalWork, projects, seo } from '../portfolio'
+import { bio, email, flutterPackages, github, linkedin, name, origin, person, professionalWork, projects, seo } from '../portfolio'
 
 export const Route = createFileRoute('/')({
   head: () => seo(name + ' | Software Engineer & Founder in Cambodia', bio, '/', {
@@ -90,6 +90,19 @@ function Portfolio() {
             </div>
           </section>
         ))}
+        <section className="work-group" id="flutter-packages" aria-labelledby="flutter-packages-title">
+          <h3 className="label group-title" id="flutter-packages-title">Flutter packages</h3>
+          <div className="package-grid">
+            {flutterPackages.map((pkg) => <article className="package-card" key={pkg.name}>
+              <h4><code>{pkg.name}</code></h4>
+              <p className="project-description">{pkg.description}</p>
+              <div className="project-links">
+                <a href={'https://pub.dev/packages/' + pkg.name} aria-label={pkg.name + ' on pub.dev'}>pub.dev <Arrow diagonal /></a>
+                <a href={github + '/' + pkg.name} aria-label={pkg.name + ' on GitHub'}>GitHub <Arrow diagonal /></a>
+              </div>
+            </article>)}
+          </div>
+        </section>
       </section>
       <section className="section container" id="career" aria-labelledby="career-title">
         <div className="section-index label"><span>02 / CAREER</span><span aria-hidden="true"></span></div>

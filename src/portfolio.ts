@@ -5,6 +5,13 @@ export const linkedin = 'https://www.linkedin.com/in/hengmengsroin'
 export const email = 'mailto:hengmengsroin@gmail.com'
 export const bio = 'Mengsroin Heng is a software engineer, tech lead, and founder based in Phnom Penh, Cambodia. His work includes Thnam, pharmacy management software for Cambodia, and KhmerLab, an independent lab for Khmer-language technology.'
 
+export const flutterPackages = [
+  { name: 'flutter_tsc_utils', description: 'Generate TSPL and TSPL2 commands for TSC label printers from Flutter and Dart.' },
+  { name: 'flutter_cpcl_utils', description: 'Generate CPCL printer commands, preview labels in Flutter, and export them as PNG or PDF.' },
+  { name: 'khmer_pdf_fixer', description: 'Render Khmer text in Flutter-generated PDFs with support for the bundled Siemreap font.' },
+  { name: 'portakal_flutter', description: 'Preview labels in Flutter and compile the same layout for multiple thermal printer protocols.' },
+] as const
+
 export const projects = [
   {
     id: 'thnam', title: 'Thnam', group: 'products', category: 'Pharmacy software',
