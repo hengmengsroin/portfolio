@@ -81,6 +81,16 @@ export const projects = [
     href: 'https://lokdo.app/', link: 'Visit Lokdo',
   },
   {
+    id: 'khmer-voice-keyboard', title: 'Khmer Voice Keyboard', group: 'products', category: 'iPhone keyboard · Open source planned',
+    description: 'An iPhone keyboard that turns spoken Khmer into written Khmer using on-device speech recognition.',
+    subtitle: 'On-device Khmer dictation for iPhone',
+    answer: 'Khmer Voice Keyboard lets you speak Khmer and insert the transcription into a text field from the iPhone keyboard. Speech recognition runs on the device, without uploading the audio.',
+    sections: [
+      { title: 'Why build a Khmer voice keyboard?', text: 'I wanted to dictate in Khmer without switching to a separate transcription app and copying the result back. The keyboard brings dictation to the place where you’re already writing.' },
+      { title: 'Is the source code available?', text: 'I plan to release the source code as open source. It is not public yet, and this page does not offer a download.' },
+    ],
+  },
+  {
     id: 'khmerbench', title: 'KhmerBench', group: 'lab', category: 'Khmer NLP · Research in progress',
     description: 'A research project to compare how tokenizers and segmentation tools handle Khmer text.',
     subtitle: 'Evaluating Khmer tokenization and word segmentation',

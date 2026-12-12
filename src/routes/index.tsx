@@ -35,6 +35,9 @@ function ProjectArt({ id }: { id: (typeof projects)[number]['id'] }) {
   if (id === 'lokdo') return <div className="art art-lokdo" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
     <rect x="10" y="14" width="64" height="48" rx="5"/><path d="m35 28 15 10-15 10zM28 70h27"/><path d="M78 46h24l5 24H73l5-24Z"/><path d="M84 46v-4a6 6 0 0 1 12 0v4"/>
   </svg></div>
+  if (id === 'khmer-voice-keyboard') return <div className="art art-khmer-voice" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
+    <rect x="11" y="16" width="98" height="54" rx="8"/><path d="M22 46h9l5-10 7 20 6-13h8m11 5a12 12 0 0 0 24 0m-12 12v6m-6 0h12"/><rect x="75" y="28" width="10" height="24" rx="5"/>
+  </svg></div>
   if (id === 'khmerbench') return <div className="art art-khmerbench" aria-hidden="true"><div className="token-sample"><span lang="km">ភាសា</span><span lang="km">ខ្មែរ</span><small>WORD SEGMENTATION</small></div></div>
   return <div className="art art-khagent" aria-hidden="true"><svg className="workflow" width="230" height="106" viewBox="0 0 230 106" fill="none">
     <path d="M59 53h45m23 0h28q12 0 12-12V27h18m-58 26h28q12 0 12 12v14h18" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4"/>
