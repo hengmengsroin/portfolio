@@ -84,3 +84,18 @@ h2{font-size:clamp(2.55rem,5.3vw,5rem);line-height:1.02;font-weight:700;letter-s
 @media(max-width:800px){.container{width:calc(100% - 56px)}.hero{gap:28px}.hero h1{font-size:clamp(3.2rem,10vw,6rem)}.project-copy{padding:15px}.projects{gap:12px}.section{padding-bottom:65px}}
 @media(max-width:620px){.container{width:calc(100% - 36px)}.header{min-height:64px}.hero{grid-template-columns:1fr;padding-block:48px 62px;gap:32px}.hero h1{font-size:clamp(3.45rem,13.8vw,6rem);margin-block:18px 21px}.portrait{justify-self:start;max-width:370px}.actions{margin-top:21px}.projects,.about-grid,.contact-grid{grid-template-columns:1fr;gap:16px}.projects{margin-top:19px}.project-copy{padding:19px}.about-grid>div{padding-top:0}.contact{padding-block:42px}.contact-actions{justify-content:flex-start;margin-top:0}}
 @media(max-width:345px){.header nav{gap:9px}.header nav a{font-size:.86rem}.header nav svg{width:13px}.hero h1{font-size:3.25rem}.figure-caption{font-size:.56rem}}
+
+.project h3 a{text-decoration:none}
+.project h3 a:hover{color:var(--red);text-decoration:underline}
+.project-detail{padding-block:35px 26px}
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--muted)}
+.project-detail article{max-width:760px;padding-block:52px 58px}
+.detail-intro .category{margin-bottom:13px;font-size:.75rem}
+.detail-intro h1{font-size:clamp(3.6rem,10vw,7.1rem);letter-spacing:-.075em;line-height:.94}
+.detail-subtitle{font-size:clamp(1.35rem,3.3vw,2.2rem);line-height:1.15;letter-spacing:-.035em;margin:13px 0 17px}
+.project-detail .lede{max-width:59ch}
+.project-detail article section{margin-top:37px}
+.project-detail article section h2{font-size:clamp(1.55rem,4vw,2.45rem);letter-spacing:-.045em;line-height:1.1}
+.project-detail article section p{max-width:67ch;margin-top:9px;color:var(--muted);line-height:1.57}
+.project-detail article section a,.related a{color:var(--red);font-weight:650}
+.related{border-top:1px solid var(--line);padding-block:18px;display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap}

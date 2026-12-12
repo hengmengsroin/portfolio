@@ -37,3 +37,9 @@ Once the Worker deployment is healthy, attach `mensroin.com` as a **Custom Domai
 See [Cloudflare’s TanStack Start setup guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/). Direct Wrangler deployment is sufficient here; no dependency on Void or additional Cloudflare services is needed.
 
 The portrait illustration (`public/Me.png`) is retained from the previous portfolio. The new layout and project artwork do not use the previous template.
+
+## Search and social previews
+
+The homepage has ProfilePage and Person structured data. Each project has its own server-rendered URL, title, description, and canonical link. Keep `public/sitemap.xml` and the projects in `src/portfolio.ts` in sync when adding a page.
+
+After deployment, check the public homepage, project pages, `robots.txt`, and sitemap. Submit the sitemap in [Google Search Console](https://support.google.com/webmasters/answer/7451001). If Cloudflare bot protection is enabled, verify that search crawlers are not challenged before relying on the robots.txt rules; see the [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots). Crawl permission and metadata do not guarantee indexing or AI citations.

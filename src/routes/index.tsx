@@ -1,54 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
-
-const origin = 'https://mensroin.com'
-const title = 'Mengsroin Heng | Software Engineer & Founder'
-const description = 'Mengsroin Heng is a software engineer and founder in Phnom Penh, Cambodia. Explore Thnam, KhmerLab, and experiments in Khmer-first software.'
-const github = 'https://github.com/hengmengsroin'
-const linkedin = 'https://www.linkedin.com/in/hengmengsroin'
-const email = 'mailto:hengmengsroin@gmail.com'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { bio, email, github, linkedin, name, origin, person, projects, seo } from '../portfolio'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title },
-      { name: 'description', content: description },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: title },
-      { property: 'og:description', content: description },
-      { property: 'og:url', content: origin + '/' },
-      { name: 'twitter:card', content: 'summary' },
-      { 'script:ld+json': {
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: 'Mengsroin Heng',
-        jobTitle: 'Software engineer and founder',
-        url: origin + '/',
-        sameAs: [github, linkedin],
-      } },
-    ],
-    links: [{ rel: 'canonical', href: origin + '/' }],
+  head: () => seo(name + ' | Software Engineer & Founder in Cambodia', bio, '/', {
+    '@type': 'ProfilePage', name, mainEntity: person,
+    isPartOf: { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name },
   }),
   component: Portfolio,
 })
-
-const projects = [
-  {
-    id: 'thnam', title: 'Thnam', category: 'Pharmacy software',
-    description: 'Inventory, expiry dates, sales, and day-to-day operations in one place for Cambodian pharmacies.',
-    href: 'https://thnam.io/en/', link: 'Visit Thnam',
-  },
-  {
-    id: 'khmerlab', title: 'KhmerLab', category: 'Khmer language research',
-    description: 'An independent lab for Khmer-language technology. The workbench starts with tools for inspecting, comparing, and understanding Khmer text.',
-    href: 'https://khmerlab.org/', link: 'Meet KhmerLab',
-    secondary: { href: 'https://khmerlab.dev/', label: 'Open the workbench' },
-  },
-  {
-    id: 'khagent', title: 'KHAgent', category: 'Early prototype',
-    description: 'An exploration of Khmer-first AI workflows for teams. The demos illustrate the idea; they don’t run live AI.',
-    href: 'https://khagent.dev/', link: 'Explore the prototype',
-  },
-] as const
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -105,16 +64,16 @@ function Portfolio() {
             <ProjectArt id={p.id} />
             <div className="project-copy">
               <p className="label category">{p.category}</p>
-              <h3>{p.title}</h3><p className="project-description">{p.description}</p>
-              <div className="project-links"><a href={p.href}>{p.link} <Arrow diagonal /></a>{'secondary' in p && <a href={p.secondary.href}>{p.secondary.label} <Arrow diagonal /></a>}</div>
+              <h3><Link to="/projects/$slug" params={{ slug: p.id }}>{p.title}</Link></h3><p className="project-description">{p.description}</p>
+              <div className="project-links"><Link to="/projects/$slug" params={{ slug: p.id }}>Project details <Arrow /></Link><a href={p.href}>{p.link} <Arrow diagonal /></a>{p.secondary && <a href={p.secondary.href}>{p.secondary.label} <Arrow diagonal /></a>}</div>
             </div>
           </article>)}
         </div>
       </section>
       <section className="section about container" id="about" aria-labelledby="about-title">
         <div className="section-index label"><span>02 / ABOUT</span><span aria-hidden="true"></span></div>
-        <div className="about-grid"><h2 id="about-title">A bit about me.</h2><div>
-          <p>I’m a software engineer and tech lead in Phnom Penh. I work across backend systems, web apps, and mobile products. I like getting close enough to the day-to-day work to see what a team actually needs.</p>
+        <div className="about-grid"><h2 id="about-title">About Mengsroin Heng.</h2><div>
+          <p>I’m Mengsroin Heng, a software engineer, tech lead, and founder based in Phnom Penh, Cambodia. I work across backend systems, web apps, and mobile products. I like getting close enough to the day-to-day work to see what a team actually needs.</p>
           <p>At Thnam, that means making pharmacy operations easier. At KhmerLab, it means understanding where everyday software falls short for Khmer speakers and building tools that help.</p>
         </div></div>
       </section>
