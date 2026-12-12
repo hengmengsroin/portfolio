@@ -32,6 +32,9 @@ function ProjectArt({ id }: { id: (typeof projects)[number]['id'] }) {
   if (id === 'vattacheck') return <div className="art art-vattacheck" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
     <rect x="18" y="14" width="79" height="60" rx="5"/><path d="M18 28h79M36 9v12M80 9v12m-39 28 9 9 23-19"/>
   </svg></div>
+  if (id === 'lokdo') return <div className="art art-lokdo" aria-hidden="true"><svg className="project-icon" viewBox="0 0 120 86">
+    <rect x="10" y="14" width="64" height="48" rx="5"/><path d="m35 28 15 10-15 10zM28 70h27"/><path d="M78 46h24l5 24H73l5-24Z"/><path d="M84 46v-4a6 6 0 0 1 12 0v4"/>
+  </svg></div>
   if (id === 'khmerbench') return <div className="art art-khmerbench" aria-hidden="true"><div className="token-sample"><span lang="km">ភាសា</span><span lang="km">ខ្មែរ</span><small>WORD SEGMENTATION</small></div></div>
   return <div className="art art-khagent" aria-hidden="true"><svg className="workflow" width="230" height="106" viewBox="0 0 230 106" fill="none">
     <path d="M59 53h45m23 0h28q12 0 12-12V27h18m-58 26h28q12 0 12 12v14h18" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4"/>
@@ -60,7 +63,7 @@ function Portfolio() {
           <div className="portrait-stage">
             <div className="figure-index label" aria-hidden="true"><span>FIG. 01</span><span>+</span></div>
             <div className="portrait-orbit" aria-hidden="true"></div>
-            <img src="/Me.png" width="347" height="347" alt="Mengsroin’s illustrated avatar behind a laptop" fetchPriority="high" />
+            <img src="/portrait.webp" width="640" height="640" alt="Portrait of Mengsroin Heng" fetchPriority="high" />
             <span className="figure-caption label" aria-hidden="true">SOFTWARE ENGINEER / CAMBODIA</span>
           </div>
           <figcaption className="label"><span>BASED IN</span><strong>PHNOM PENH, CAMBODIA</strong></figcaption>

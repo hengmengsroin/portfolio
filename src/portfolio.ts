@@ -40,14 +40,15 @@ export const projects = [
     href: 'https://khagent.dev/', link: 'Explore the prototype',
   },
   {
-    id: 'pisa', title: 'Pisa', group: 'products', category: 'Restaurant operations · In development',
+    id: 'pisa', title: 'Pisa', group: 'products', category: 'Restaurant operations',
     description: 'A restaurant management system that connects reservations, orders, kitchen preparation, and billing.',
-    subtitle: 'Restaurant management software in development',
-    answer: 'Pisa is a restaurant management system I’m building to connect front-of-house, kitchen, and checkout workflows. The goal is to let staff follow an order from the table to the kitchen to the bill without entering it again at each step.',
+    subtitle: 'Restaurant management software',
+    answer: 'Pisa is a restaurant management system that connects front-of-house, kitchen, and checkout workflows. The goal is to let staff follow an order from the table to the kitchen to the bill without entering it again at each step.',
     sections: [
       { title: 'What is Pisa designed to handle?', text: 'The work covers reservations and tables, menu and order management, kitchen fulfillment, billing, payments, and basic reporting.' },
-      { title: 'Can restaurants sign up now?', text: 'Pisa is in development. This page describes the project, not a public signup or launch announcement.' },
+      { title: 'Where can I see how Pisa works?', text: 'The Pisa site has an interactive demo, pricing, and a login for restaurant teams.' },
     ],
+    href: 'https://getpisa.com/', link: 'Visit Pisa',
   },
   {
     id: 'bokluybot', title: 'BokLuyBot', group: 'products', category: 'Payment tracking · Telegram',
@@ -70,6 +71,16 @@ export const projects = [
     href: 'https://vattacheck.com/', link: 'Visit VattaCheck',
   },
   {
+    id: 'lokdo', title: 'Lokdo', group: 'products', category: 'Ecommerce · Live selling',
+    description: 'A commerce tool for Cambodian live sellers to organize products, stock, orders, and payments.',
+    subtitle: 'Ecommerce tools for live sellers in Cambodia',
+    answer: 'Lokdo helps Cambodian live sellers run the work around a live sale. Sellers can organize their catalog and stock, manage live selling sessions, and track orders and payments in one place.',
+    sections: [
+      { title: 'What happens after a live sale?', text: 'Lokdo gives sellers one place to review incoming orders and track payment status, so they don’t have to piece the sale together from separate records.' },
+    ],
+    href: 'https://lokdo.app/', link: 'Visit Lokdo',
+  },
+  {
     id: 'khmerbench', title: 'KhmerBench', group: 'lab', category: 'Khmer NLP · Research in progress',
     description: 'A research project to compare how tokenizers and segmentation tools handle Khmer text.',
     subtitle: 'Evaluating Khmer tokenization and word segmentation',
@@ -88,7 +99,7 @@ export const projects = [
 export const person = {
   '@type': 'Person', '@id': origin + '/#mengsroin-heng',
   name, jobTitle: 'Software engineer, tech lead, and founder', description: bio,
-  url: origin + '/', image: origin + '/Me.png', sameAs: [github, linkedin],
+  url: origin + '/', image: origin + '/portrait.webp', sameAs: [github, linkedin],
 }
 
 export function seo(title: string, description: string, path: string, data: Record<string, unknown>) {

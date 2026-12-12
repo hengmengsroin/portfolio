@@ -36,7 +36,7 @@ Once the Worker deployment is healthy, attach `mensroin.com` as a **Custom Domai
 
 See [Cloudflare’s TanStack Start setup guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/). Direct Wrangler deployment is sufficient here; no dependency on Void or additional Cloudflare services is needed.
 
-The portrait illustration (`public/Me.png`) is retained from the previous portfolio. The new layout and project artwork do not use the previous template.
+The homepage and profile metadata use the supplied portrait at `/portrait.webp`. The social preview uses a separate crop in `/portfolio-social.jpg`. Both images are generated from the portrait without EXIF metadata and are served by the Worker.
 
 ## Search and social previews
 
