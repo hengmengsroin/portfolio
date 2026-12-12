@@ -48,7 +48,7 @@ function Portfolio() {
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="header container">
-      <a className="wordmark" href="/" aria-label="Mengsroin Heng home"><span aria-hidden="true">mh<span>.</span></span></a>
+      <a className="wordmark" href="/" aria-label="Mengsroin Heng home"><span aria-hidden="true">hms<span>.</span></span></a>
       <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#career">Career</a><a href="#about">About</a><a href="#contact">Contact <Arrow diagonal /></a></nav>
     </header>
     <main id="main" tabIndex={-1}>
