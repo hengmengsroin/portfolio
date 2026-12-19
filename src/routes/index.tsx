@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { bio, email, flutterPackages, github, linkedin, name, origin, person, professionalWork, projects, seo } from '../portfolio'
+import { bio, email, github, linkedin, name, origin, packageGroups, person, professionalWork, projects, seo } from '../portfolio'
 
 export const Route = createFileRoute('/')({
   head: () => seo(name + ' | Software Engineer & Founder in Cambodia', bio, '/', {
@@ -91,17 +91,22 @@ function Portfolio() {
           </section>
         ))}
         <section className="work-group" id="flutter-packages" aria-labelledby="flutter-packages-title">
-          <h3 className="label group-title" id="flutter-packages-title">Flutter packages</h3>
-          <div className="package-grid">
-            {flutterPackages.map((pkg) => <article className="package-card" key={pkg.name}>
-              <h4><code>{pkg.name}</code></h4>
-              <p className="project-description">{pkg.description}</p>
-              <div className="project-links">
-                <a href={'https://pub.dev/packages/' + pkg.name} aria-label={pkg.name + ' on pub.dev'}>pub.dev <Arrow diagonal /></a>
-                <a href={github + '/' + pkg.name} aria-label={pkg.name + ' on GitHub'}>GitHub <Arrow diagonal /></a>
+          <h3 className="label group-title" id="flutter-packages-title">Flutter &amp; Dart packages</h3>
+          {packageGroups.map((group) => (
+            <section className="package-group" key={group.id} aria-labelledby={'packages-' + group.id}>
+              <h4 className="package-group-title" id={'packages-' + group.id}>{group.title}</h4>
+              <div className="package-grid">
+                {group.packages.map((pkg) => <article className="package-card" key={pkg.name}>
+                  <h5><code>{pkg.name}</code></h5>
+                  <p className="project-description">{pkg.description}</p>
+                  <div className="project-links">
+                    <a href={'https://pub.dev/packages/' + pkg.name} aria-label={pkg.name + ' on pub.dev'}>pub.dev <Arrow diagonal /></a>
+                    {pkg.source && <a href={pkg.source} aria-label={pkg.name + ' on GitHub'}>GitHub <Arrow diagonal /></a>}
+                  </div>
+                </article>)}
               </div>
-            </article>)}
-          </div>
+            </section>
+          ))}
         </section>
       </section>
       <section className="section container" id="career" aria-labelledby="career-title">

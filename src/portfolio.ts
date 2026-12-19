@@ -5,12 +5,32 @@ export const linkedin = 'https://www.linkedin.com/in/hengmengsroin'
 export const email = 'mailto:hengmengsroin@gmail.com'
 export const bio = 'Mengsroin Heng is a software engineer, tech lead, and founder based in Phnom Penh, Cambodia. His work includes Thnam, pharmacy management software for Cambodia, and KhmerLab, an independent lab for Khmer-language technology.'
 
-export const flutterPackages = [
-  { name: 'flutter_tsc_utils', description: 'Generate TSPL and TSPL2 commands for TSC label printers from Flutter and Dart.' },
-  { name: 'flutter_cpcl_utils', description: 'Generate CPCL printer commands, preview labels in Flutter, and export them as PNG or PDF.' },
-  { name: 'khmer_pdf_fixer', description: 'Render Khmer text in Flutter-generated PDFs with support for the bundled Siemreap font.' },
-  { name: 'portakal_flutter', description: 'Preview labels in Flutter and compile the same layout for multiple thermal printer protocols.' },
-] as const
+export const packageGroups = [
+  {
+    id: 'khmer-pdf',
+    title: 'Khmer text & PDFs',
+    packages: [
+      { name: 'khmer_pdf_shaper', description: 'Generate searchable Khmer PDFs in pure Dart with Battambang and wrapping that keeps Khmer character clusters together.', source: github + '/khmer_pdf_shaper' },
+      { name: 'khmer_pdf_fixer', description: 'Render Khmer text in Flutter-generated PDFs with the bundled Siemreap font.', source: github + '/khmer_pdf_fixer' },
+      { name: 'pdf_harfbuzz', description: 'A companion to the Dart PDF library that uses HarfBuzz to shape complex scripts.' },
+    ],
+  },
+  {
+    id: 'printing',
+    title: 'Labels & thermal printing',
+    packages: [
+      { name: 'portakal_core', description: 'A pure Dart engine that generates commands for thermal and label printers, including ESC/POS, ZPL, and TSPL2.', source: github + '/portakal_flutter/tree/main/packages/portakal_core' },
+      { name: 'portakal_flutter', description: 'Flutter widgets for previewing labels built with the Portakal print engine.', source: github + '/portakal_flutter' },
+      { name: 'flutter_tsc_utils', description: 'Generate TSPL and TSPL2 commands for TSC label printers from Flutter and Dart.', source: github + '/flutter_tsc_utils' },
+      { name: 'flutter_cpcl_utils', description: 'Generate CPCL printer commands, preview labels in Flutter, and export previews as PNG or PDF.', source: github + '/flutter_cpcl_utils' },
+      { name: 'thermal_usb', description: 'A Flutter plugin for printing to USB thermal printers.', source: github + '/thermal_usb' },
+    ],
+  },
+] satisfies ReadonlyArray<{
+  id: string
+  title: string
+  packages: ReadonlyArray<{ name: string; description: string; source?: string }>
+}>
 
 export const projects = [
   {
